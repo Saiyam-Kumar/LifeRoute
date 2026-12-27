@@ -3,11 +3,11 @@
 function Dashboard() {
 
   return (
-    <div className="min-h-screen bg-[#0B0D12] text-white">
+    <div className="min-h-screen bg-app text-white">
 
       {/* HEADER */}
 
-      <header className="border-b border-white/10 bg-[#0D1015]">
+      <header className="border-b border-white/10 bg-side">
 
         <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
 

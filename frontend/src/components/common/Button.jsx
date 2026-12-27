@@ -5,11 +5,11 @@ const base =
 
 const variants = {
   primary:
-    "bg-route text-canvas px-7 py-3.5 text-[15px] hover:bg-[#ff6b4a] active:scale-[0.98]",
+    "bg-route text-[#fff] px-7 py-3.5 text-[15px] hover:bg-[#ff6b4a] active:scale-[0.98]",
   secondary:
-    "bg-transparent text-ink px-7 py-3.5 text-[15px] border border-ink/15 hover:border-ink/30 hover:bg-ink/[0.03] active:scale-[0.98]",
+    "bg-transparent text-ink px-7 py-3.5 text-[15px] border border-ink/15 hover:border-ink/30 hover:bg-app/[0.03] active:scale-[0.98]",
   "secondary-dark":
-    "bg-white/[0.04] text-canvas px-7 py-3.5 text-[15px] border border-white/15 hover:border-white/30 hover:bg-white/[0.08] active:scale-[0.98]",
+    "bg-white/[0.04] text-white px-7 py-3.5 text-[15px] border border-white/15 hover:border-white/30 hover:bg-white/[0.08] active:scale-[0.98]",
   ghost:
     "bg-transparent text-ink-soft px-4 py-2 text-[14px] hover:text-ink",
 };

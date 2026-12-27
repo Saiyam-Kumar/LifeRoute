@@ -24,7 +24,7 @@ const CARDS = [
 
 export default function ProblemSection() {
   return (
-    <section className="relative bg-[#0B0D12] py-24 lg:py-32 overflow-hidden">
+    <section className="relative bg-app py-24 lg:py-32 overflow-hidden">
 
       {/* background grid */}
       <div className="absolute inset-0 grid-texture opacity-40" />
@@ -72,7 +72,7 @@ export default function ProblemSection() {
               whileHover={{
                 y: -6
               }}
-              className="rounded-2xl border border-white/10 bg-[#171B24] p-8 transition-all hover:border-route/30 hover:bg-[#1C2230]"
+              className="rounded-2xl border border-white/10 bg-card p-8 transition-all hover:border-route/30 hover:bg-card"
             >
 
               <div className="flex justify-between items-center mb-8">

@@ -5,10 +5,8 @@ import {
   BarChart3,
   Building2,
   LogOut,
-  Menu,
-  X,
 } from "lucide-react";
-import { useState } from "react";
+import ThemeToggle from "../components/common/ThemeToggle";
 
 const NAV_ITEMS = [
   {
@@ -46,7 +44,7 @@ function LifeRouteLogo({ mobile = false }) {
         cx="4"
         cy="21"
         r="2.5"
-        fill="#FFFFFF"
+        fill="currentColor" className="text-white"
       />
 
       <circle
@@ -58,7 +56,7 @@ function LifeRouteLogo({ mobile = false }) {
 
       <path
         d="M5.5 19.5C11 12 13 12 20 6.5"
-        stroke="#FFFFFF"
+        stroke="currentColor" className="text-white"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeDasharray="1 4.2"
@@ -68,16 +66,14 @@ function LifeRouteLogo({ mobile = false }) {
 }
 
 export default function HospitalLayout() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
   return (
-    <div className="min-h-screen bg-[#0B0D12] text-white">
+    <div className="min-h-screen bg-app text-white">
 
       {/* ========================================================== */}
       {/* MOBILE TOP BAR                                             */}
       {/* ========================================================== */}
 
-      <header className="fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-between border-b border-white/[0.08] bg-[#0B0D12]/90 px-5 backdrop-blur-xl lg:hidden">
+      <header className="fixed inset-x-0 top-0 z-40 flex h-[calc(4rem+env(safe-area-inset-top))] items-center justify-between border-b pt-[env(safe-area-inset-top)] border-white/[0.08] bg-app/90 px-5 backdrop-blur-xl lg:hidden">
 
         <div className="flex items-center gap-3">
 
@@ -95,76 +91,29 @@ export default function HospitalLayout() {
 
         </div>
 
-        <button
-          type="button"
-          onClick={() =>
-            setMobileOpen((value) => !value)
-          }
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-white/60 transition hover:bg-white/[0.07] hover:text-white"
-          aria-label="Toggle navigation"
-        >
-          {mobileOpen ? (
-            <X size={20} />
-          ) : (
-            <Menu size={20} />
-          )}
-        </button>
+        <ThemeToggle />
 
       </header>
 
 
-      {/* ========================================================== */}
-      {/* MOBILE NAVIGATION                                          */}
-      {/* ========================================================== */}
-
-      {mobileOpen && (
-        <div className="fixed inset-0 z-30 bg-[#0B0D12] pt-20 lg:hidden">
-
-          <nav className="px-5 py-6">
-
-            <div className="space-y-2">
-
-              {NAV_ITEMS.map((item) => {
-
-                const Icon = item.icon;
-
-                return (
-                  <NavLink
-                    key={item.path}
-                    to={item.path}
-                    onClick={() =>
-                      setMobileOpen(false)
-                    }
-                    className={({ isActive }) =>
-                      [
-                        "flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm transition-all",
-                        isActive
-                          ? "border border-[#FF5A36]/20 bg-[#FF5A36]/[0.08] text-white"
-                          : "border border-transparent text-white/45 hover:bg-white/[0.04] hover:text-white",
-                      ].join(" ")
-                    }
-                  >
-
-                    <Icon
-                      size={18}
-                      strokeWidth={1.7}
-                    />
-
-                    <span>
-                      {item.label}
-                    </span>
-
-                  </NavLink>
-                );
-
-              })}
-
-            </div>
-
-          </nav>
-
-        </div>
-      )}
+      {/* Phone navigation: bottom tabs */}
+      <nav
+        aria-label="Hospital portal"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-white/10 bg-app/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+      >
+        {NAV_ITEMS.map(({ label, path, icon: Icon }) => (
+          <NavLink
+            key={path}
+            to={path}
+            className={({ isActive }) =>
+              `flex h-16 flex-col items-center justify-center gap-1 text-[11px] ${isActive ? "text-route" : "text-white/60"}`
+            }
+          >
+            <Icon size={20} />
+            {label.replace("Hospital ", "")}
+          </NavLink>
+        ))}
+      </nav>
 
 
       {/* ========================================================== */}
@@ -178,7 +127,7 @@ export default function HospitalLayout() {
         {/* DESKTOP SIDEBAR                                          */}
         {/* ======================================================== */}
 
-        <aside className="fixed inset-y-0 left-0 z-30 hidden w-[250px] border-r border-white/[0.08] bg-[#0D1016] lg:flex lg:flex-col">
+        <aside className="fixed inset-y-0 left-0 z-30 hidden w-[250px] border-r border-white/[0.08] bg-side lg:flex lg:flex-col">
 
 
           {/* ====================================================== */}
@@ -304,6 +253,9 @@ export default function HospitalLayout() {
             </div>
 
 
+            <ThemeToggle label className="mt-3 w-full" />
+
+
             <button
               type="button"
               className="mt-3 flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-sm text-white/35 transition hover:bg-white/[0.035] hover:text-white/70"
@@ -329,7 +281,7 @@ export default function HospitalLayout() {
         {/* MAIN CONTENT                                             */}
         {/* ======================================================== */}
 
-        <main className="min-w-0 flex-1 pt-16 lg:ml-[250px] lg:pt-0">
+        <main className="min-w-0 flex-1 pt-[calc(4rem+env(safe-area-inset-top))] pb-[calc(4rem+env(safe-area-inset-bottom))] lg:ml-[250px] lg:pt-0 lg:pb-0">
 
           <Outlet />
 

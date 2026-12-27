@@ -16,7 +16,7 @@ export default function RoutePath({
   viewBox = "0 0 600 200",
   className = "",
   strokeColor = "#FF5A36",
-  trackColor = "rgba(255,255,255,0.08)",
+  trackColor = "rgb(var(--fg) / 0.1)",
   dotColor = "#FF5A36",
   duration = 3.6,
   dotDelay = 0,

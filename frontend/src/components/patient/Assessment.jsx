@@ -19,7 +19,7 @@ import {
 
 function Card({ icon: Icon, title, subtitle, children }) {
   return (
-    <section className="rounded-2xl border border-white/[0.08] bg-[#11151D] p-6 sm:p-8 lg:p-9 shadow-[0_12px_40px_-24px_rgba(0,0,0,0.65)]">
+    <section className="rounded-2xl border border-white/[0.08] bg-card p-6 sm:p-8 lg:p-9 shadow-[0_12px_40px_-24px_rgba(0,0,0,0.65)]">
       <div className="flex items-start gap-3.5 mb-7">
         <div className="flex items-center justify-center h-10 w-10 rounded-xl bg-white/[0.05] shrink-0">
           <Icon
@@ -83,7 +83,7 @@ function Select({ value, onChange, options, placeholder }) {
         <option
           value=""
           disabled
-          className="bg-[#11151D] text-white"
+          className="bg-card text-white"
         >
           {placeholder}
         </option>
@@ -92,7 +92,7 @@ function Select({ value, onChange, options, placeholder }) {
           <option
             key={option.value}
             value={option.value}
-            className="bg-[#11151D] text-white"
+            className="bg-card text-white"
           >
             {option.label}
           </option>
@@ -379,13 +379,13 @@ export default function Assessment() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0D12] pb-28 text-white">
+    <div className="min-h-screen bg-app pb-28 text-white">
 
       {/* ========================================================== */}
       {/* HEADER                                                     */}
       {/* ========================================================== */}
 
-      <header className="border-b border-white/[0.08] bg-[#0D1016]">
+      <header className="border-b border-white/[0.08] bg-side">
 
         <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-5 flex items-center gap-2.5">
 
@@ -400,7 +400,7 @@ export default function Assessment() {
               cx="4"
               cy="21"
               r="2.5"
-              fill="#FFFFFF"
+              fill="currentColor" className="text-white"
             />
 
             <circle
@@ -412,7 +412,7 @@ export default function Assessment() {
 
             <path
               d="M5.5 19.5C11 12 13 12 20 6.5"
-              stroke="#FFFFFF"
+              stroke="currentColor" className="text-white"
               strokeWidth="1.6"
               strokeLinecap="round"
               strokeDasharray="1 4.2"
@@ -435,7 +435,7 @@ export default function Assessment() {
       {/* PROGRESS                                                   */}
       {/* ========================================================== */}
 
-      <div className="sticky top-0 z-40 bg-[#0B0D12]/90 backdrop-blur-md border-b border-white/[0.07]">
+      <div className="sticky top-0 z-40 bg-app/90 backdrop-blur-md border-b border-white/[0.07]">
 
         <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-5">
 
@@ -456,7 +456,7 @@ export default function Assessment() {
                     <span
                       className={`flex items-center justify-center h-6 w-6 rounded-full border font-mono text-[11px] shrink-0 ${
                         active
-                          ? "border-[#FF5A36] bg-[#FF5A36] text-white"
+                          ? "border-[#FF5A36] bg-[#FF5A36] text-[#fff]"
                           : "border-white/15 text-white/30"
                       }`}
                     >
@@ -620,7 +620,7 @@ export default function Assessment() {
                     <div
                       className={`flex items-center justify-center h-11 w-11 rounded-xl ${
                         isSelfArrival
-                          ? "bg-[#FF5A36] text-white"
+                          ? "bg-[#FF5A36] text-[#fff]"
                           : "bg-white/[0.06] text-white/60"
                       }`}
                     >
@@ -667,7 +667,7 @@ export default function Assessment() {
                     <div
                       className={`flex items-center justify-center h-11 w-11 rounded-xl ${
                         isAmbulance
-                          ? "bg-[#FF5A36] text-white"
+                          ? "bg-[#FF5A36] text-[#fff]"
                           : "bg-white/[0.06] text-white/60"
                       }`}
                     >
@@ -773,7 +773,7 @@ export default function Assessment() {
                       aria-label={`Pain level ${number}`}
                       className={`flex-1 rounded-lg py-2.5 text-[12px] font-mono transition-all duration-150 ${
                         number === pain
-                          ? "bg-[#FF5A36] text-white"
+                          ? "bg-[#FF5A36] text-[#fff]"
                           : number < pain
                             ? "bg-[#FF5A36]/15 text-[#FF7A5C]"
                             : "bg-white/[0.05] text-white/30 hover:bg-white/[0.08] hover:text-white/50"
@@ -880,7 +880,7 @@ export default function Assessment() {
                     <span className="flex items-center justify-center gap-2">
 
                       {hasVitals && (
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#FF5A36] text-white text-[10px]">
+                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#FF5A36] text-[#fff] text-[10px]">
                           ✓
                         </span>
                       )}
@@ -916,7 +916,7 @@ export default function Assessment() {
                     <span className="flex items-center justify-center gap-2">
 
                       {!hasVitals && (
-                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#FF5A36] text-white text-[10px]">
+                        <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#FF5A36] text-[#fff] text-[10px]">
                           ✓
                         </span>
                       )}
@@ -1251,7 +1251,7 @@ export default function Assessment() {
           <button
             type="button"
             onClick={handleSubmit}
-            className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#FF5A36] px-8 py-4 text-[15px] font-medium text-white transition-all duration-300 hover:bg-[#FF6B4A] active:scale-[0.98] shadow-[0_8px_24px_-8px_rgba(255,90,54,0.55)]"
+            className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#FF5A36] px-8 py-4 text-[15px] font-medium text-[#fff] transition-all duration-300 hover:bg-[#FF6B4A] active:scale-[0.98] shadow-[0_8px_24px_-8px_rgba(255,90,54,0.55)]"
           >
             Continue Assessment
 

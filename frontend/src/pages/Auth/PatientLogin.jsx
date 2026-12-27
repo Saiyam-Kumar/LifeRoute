@@ -163,7 +163,7 @@ function PatientLogin() {
 
 
     return (
-        <div className="min-h-screen bg-[#090a0f] text-white flex items-center justify-center px-6 py-12">
+        <div className="min-h-screen bg-app text-white flex items-center justify-center px-6 py-12">
 
             <motion.div
                 initial={{
@@ -180,7 +180,7 @@ function PatientLogin() {
                 className="w-full max-w-md"
             >
 
-                <div className="bg-[#15161c] border border-white/10 rounded-3xl p-8 shadow-2xl">
+                <div className="bg-card border border-white/10 rounded-3xl p-8 shadow-2xl">
 
                     {/* Header */}
 
@@ -244,7 +244,7 @@ function PatientLogin() {
                                     }
                                     placeholder="you@example.com"
                                     required
-                                    className="w-full bg-[#202126] border border-white/10 rounded-xl py-4 pl-12 pr-4 outline-none focus:border-orange-500 transition"
+                                    className="w-full bg-raised border border-white/10 rounded-xl py-4 pl-12 pr-4 outline-none focus:border-orange-500 transition"
                                 />
 
                             </div>
@@ -295,7 +295,7 @@ function PatientLogin() {
                                     }
                                     placeholder="Enter your password"
                                     required
-                                    className="w-full bg-[#202126] border border-white/10 rounded-xl py-4 pl-12 pr-12 outline-none focus:border-orange-500 transition"
+                                    className="w-full bg-raised border border-white/10 rounded-xl py-4 pl-12 pr-12 outline-none focus:border-orange-500 transition"
                                 />
 
 
@@ -336,7 +336,7 @@ function PatientLogin() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full bg-orange-500 hover:bg-orange-400 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-4 rounded-xl flex items-center justify-center gap-2 transition"
+                            className="w-full bg-orange-500 hover:bg-orange-400 disabled:opacity-60 disabled:cursor-not-allowed text-[#fff] font-semibold py-4 rounded-xl flex items-center justify-center gap-2 transition"
                         >
 
                             {loading ? (

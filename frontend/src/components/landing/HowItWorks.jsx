@@ -64,7 +64,7 @@ function RoutingEngineCard() {
         overflow-hidden
         rounded-[26px]
         border border-white/[0.10]
-        bg-[#11151D]
+        bg-card
         shadow-[0_30px_90px_rgba(0,0,0,0.32)]
       "
     >
@@ -109,7 +109,7 @@ function RoutingEngineCard() {
           {/* Patient */}
           <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-colors duration-300 hover:border-white/[0.12] hover:bg-white/[0.04]">
             <div className="flex items-center gap-4">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#171C25] text-white/45">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-card text-white/45">
                 <UserRound size={16} strokeWidth={1.7} />
               </div>
 
@@ -153,7 +153,7 @@ function RoutingEngineCard() {
           {/* Resources */}
           <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-colors duration-300 hover:border-white/[0.12] hover:bg-white/[0.04]">
             <div className="flex items-center gap-4">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#171C25] text-white/45">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-card text-white/45">
                 <BedDouble size={16} strokeWidth={1.7} />
               </div>
 
@@ -180,7 +180,7 @@ function RoutingEngineCard() {
           <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition-colors duration-300 hover:border-white/[0.12] hover:bg-white/[0.04]">
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#171C25] text-white/45">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-card text-white/45">
                   <ListFilter size={16} strokeWidth={1.7} />
                 </div>
 
@@ -284,7 +284,7 @@ export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-hidden bg-[#0B0D12] py-24 lg:py-32"
+      className="relative overflow-hidden bg-app py-24 lg:py-32"
     >
       {/* Background */}
       <div className="pointer-events-none absolute inset-0">
@@ -393,7 +393,7 @@ export default function HowItWorks() {
                     className="relative flex gap-5"
                   >
                     {/* Node */}
-                    <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-[#0B0D12] text-white/45 shadow-[0_0_0_5px_#0B0D12]">
+                    <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-app text-white/45 shadow-[0_0_0_5px_#0B0D12]">
                       <Icon size={16} strokeWidth={1.6} />
                     </div>
 

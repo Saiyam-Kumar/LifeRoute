@@ -11,7 +11,7 @@ const RESOURCES = [
 
 export default function ProductPreview() {
   return (
-    <section className="relative bg-ink py-24 lg:py-32 overflow-hidden">
+    <section className="relative bg-app py-24 lg:py-32 overflow-hidden">
       <div className="absolute inset-0 grid-texture opacity-[0.25]" />
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
         <SectionHeading
@@ -29,7 +29,7 @@ export default function ProductPreview() {
             className="absolute inset-0 w-full h-full opacity-[0.35]"
             strokeColor="#7C8CF5"
             dotColor="#7C8CF5"
-            trackColor="rgba(255,255,255,0.06)"
+            trackColor="rgb(var(--fg) / 0.08)"
             duration={5}
           />
 
@@ -39,7 +39,7 @@ export default function ProductPreview() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-md animate-float rounded-2xl border border-white/15 bg-panel/70 backdrop-blur-xl p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
+              className="w-full max-w-md animate-float rounded-2xl border border-white/15 bg-card/70 backdrop-blur-xl p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
             >
               {/* header */}
               <div className="flex items-center justify-between mb-6">
@@ -59,7 +59,7 @@ export default function ProductPreview() {
                     <Building2 size={19} strokeWidth={1.75} className="text-signal" />
                   </div>
                   <div>
-                    <div className="font-display font-semibold text-[17px] text-canvas tracking-tightest leading-tight">
+                    <div className="font-display font-semibold text-[17px] text-white tracking-tightest leading-tight">
                       St. Helena Medical Center
                     </div>
                     <div className="text-[13px] text-white/45 mt-0.5">
@@ -77,7 +77,7 @@ export default function ProductPreview() {
                     <Clock3 size={13} />
                     <span className="font-mono text-[10.5px] uppercase tracking-wide">ETA</span>
                   </div>
-                  <div className="font-display font-semibold text-[22px] text-canvas tracking-tightest">
+                  <div className="font-display font-semibold text-[22px] text-white tracking-tightest">
                     11 min
                   </div>
                 </div>
@@ -86,7 +86,7 @@ export default function ProductPreview() {
                     <Activity size={13} />
                     <span className="font-mono text-[10.5px] uppercase tracking-wide">KTAS Level</span>
                   </div>
-                  <div className="font-display font-semibold text-[22px] text-canvas tracking-tightest">
+                  <div className="font-display font-semibold text-[22px] text-white tracking-tightest">
                     2 — Emergent
                   </div>
                 </div>

@@ -5,7 +5,7 @@ function ProtectedRoute({ children, role }) {
     const { user, profile, loading } = useAuth();
 
     if (loading) {
-        return <div className="min-h-screen bg-black text-white flex items-center justify-center">
+        return <div className="min-h-screen bg-app text-white flex items-center justify-center">
             Loading...
         </div>;
     }

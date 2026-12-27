@@ -26,7 +26,7 @@ function StatCard({ icon: Icon, label, value, description, accent = "orange" }) 
   };
 
   return (
-    <div className="group rounded-2xl border border-white/[0.08] bg-[#11151D] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/[0.13] hover:bg-[#141922]">
+    <div className="group rounded-2xl border border-white/[0.08] bg-card p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/[0.13] hover:bg-card">
       <div className="flex items-start justify-between">
         <div
           className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
@@ -58,7 +58,7 @@ function StatCard({ icon: Icon, label, value, description, accent = "orange" }) 
 function SectionCard({ title, eyebrow, children, className = "" }) {
   return (
     <section
-      className={`rounded-2xl border border-white/[0.08] bg-[#11151D] ${className}`}
+      className={`rounded-2xl border border-white/[0.08] bg-card ${className}`}
     >
       <div className="border-b border-white/[0.07] px-6 py-5">
         {eyebrow && (
@@ -150,7 +150,7 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0B0D12] px-6 py-10 lg:px-10">
+      <div className="min-h-screen bg-app px-6 py-10 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <div className="animate-pulse">
             <div className="h-3 w-28 rounded bg-white/[0.06]" />
@@ -177,7 +177,7 @@ export default function Dashboard() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#0B0D12] px-6 py-10 lg:px-10">
+      <div className="min-h-screen bg-app px-6 py-10 lg:px-10">
         <div className="mx-auto max-w-3xl">
           <div className="rounded-2xl border border-red-400/10 bg-red-400/[0.04] p-8">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-400/[0.08] text-red-400">
@@ -195,7 +195,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => fetchHospital()}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FF5A36] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#ff6847]"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FF5A36] px-4 py-2.5 text-sm font-medium text-[#fff] transition hover:bg-[#ff6847]"
             >
               <RefreshCw size={15} />
               Try again
@@ -209,7 +209,7 @@ export default function Dashboard() {
   const isOpen = hospital?.is_open;
 
   return (
-    <div className="min-h-screen bg-[#0B0D12] px-6 py-8 lg:px-10 lg:py-10">
+    <div className="min-h-screen bg-app px-6 py-8 lg:px-10 lg:py-10">
       <div className="mx-auto max-w-7xl">
 
         <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">

@@ -7,7 +7,7 @@ export default function Hero() {
   const navigate = useNavigate();
 
   return (
-    <section className="relative overflow-hidden bg-[#0B0D12] pt-36 pb-24 lg:pt-40 lg:pb-32">
+    <section className="relative overflow-hidden bg-app pt-24 pb-10 md:pt-36 md:pb-24 lg:pt-40 lg:pb-32">
       {/* Background atmosphere */}
       <div
         className="absolute inset-0 z-0"
@@ -18,10 +18,12 @@ export default function Hero() {
       />
 
       {/* ECG background */}
-      <ECGBackground />
+      <div className="hidden md:block">
+        <ECGBackground />
+      </div>
 
       {/* Keeps the ECG atmospheric rather than dominant */}
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[#0B0D12]/10" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-app/10" />
 
       <div className="relative z-20 mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_0.9fr] xl:gap-20">
@@ -55,7 +57,7 @@ export default function Hero() {
                 duration: 0.6,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="font-display text-[clamp(3.2rem,5.4vw,5.7rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-white"
+              className="font-display text-[clamp(2.5rem,11vw,3.2rem)] md:text-[clamp(3.2rem,5.4vw,5.7rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-white"
             >
               <span className="text-white">
                 The Right Care.
@@ -109,6 +111,7 @@ export default function Hero() {
                 icon={false}
                 as="a"
                 href="#how-it-works"
+                className="!hidden md:!inline-flex"
               >
                 See How It Works
               </Button>
@@ -145,7 +148,7 @@ export default function Hero() {
               duration: 0.7,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative lg:justify-self-end"
+            className="relative hidden md:block lg:justify-self-end"
           >
 
             {/* Ambient glow */}
@@ -160,7 +163,7 @@ export default function Hero() {
                 overflow-hidden
                 rounded-[26px]
                 border border-white/[0.10]
-                bg-[#111722]/80
+                bg-card/80
                 p-6
                 shadow-[0_24px_80px_rgba(0,0,0,0.38)]
                 backdrop-blur-xl

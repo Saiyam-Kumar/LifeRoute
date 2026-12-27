@@ -31,6 +31,7 @@ import HospitalProfile from "../pages/Hospital/Profile";
 
 // Auth protection
 import ProtectedRoute from "./ProtectedRoute";
+import AppControls from "../components/common/AppControls";
 
 function AppRoutes() {
     return (
@@ -161,6 +162,8 @@ function AppRoutes() {
                 </Route>
 
             </Routes>
+
+            <AppControls />
         </BrowserRouter>
     );
 }

@@ -44,7 +44,7 @@ export default function Loading() {
   const dashOffset = circumference * (1 - progress / 100);
 
   return (
-    <div className="min-h-screen bg-ink relative overflow-hidden flex items-center justify-center px-6">
+    <div className="min-h-screen bg-app relative overflow-hidden flex items-center justify-center px-6">
       <div className="absolute inset-0 grid-texture opacity-40" />
 
       <div
@@ -88,7 +88,7 @@ export default function Loading() {
               cy="60"
               r="54"
               fill="none"
-              stroke="rgba(255,255,255,0.08)"
+              stroke="rgb(var(--fg) / 0.1)"
               strokeWidth="2.5"
             />
 
@@ -128,14 +128,14 @@ export default function Loading() {
             </motion.div>
           </div>
 
-          <span className="absolute -bottom-2 rounded-full bg-panel border border-white/10 px-3 py-1 font-mono text-[11px] text-white/60">
+          <span className="absolute -bottom-2 rounded-full bg-card border border-white/10 px-3 py-1 font-mono text-[11px] text-white/60">
             {Math.round(progress)}%
           </span>
         </div>
 
         {/* Heading */}
         <div className="flex flex-col gap-2">
-          <h1 className="font-display font-semibold text-[19px] sm:text-[21px] text-canvas tracking-tightest">
+          <h1 className="font-display font-semibold text-[19px] sm:text-[21px] text-white tracking-tightest">
             LifeRoute AI is analyzing your case...
           </h1>
 

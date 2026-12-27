@@ -9,15 +9,18 @@ import Team from "../../components/landing/Team";
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-[#0B0D12] text-white">
+    <div className="min-h-screen bg-app text-white">
       <Navbar />
 
       <main id="top">
         <Hero />
-        <ProblemSection />
-        <Features />
-        <HowItWorks />
-        <Team />
+        {/* Marketing sections are desktop only; phones get a short home screen */}
+        <div className="hidden md:block">
+          <ProblemSection />
+          <Features />
+          <HowItWorks />
+          <Team />
+        </div>
       </main>
 
       <Footer />

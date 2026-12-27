@@ -1,9 +1,17 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  // "white" is the theme foreground: white in dark view, near-black in light view.
+  // Use text-[#fff] for text that must stay white (for example on orange buttons).
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
+        white: "rgb(var(--fg) / <alpha-value>)",
+        app: "rgb(var(--bg-app) / <alpha-value>)",
+        side: "rgb(var(--bg-side) / <alpha-value>)",
+        card: "rgb(var(--bg-card) / <alpha-value>)",
+        raised: "rgb(var(--bg-raised) / <alpha-value>)",
+
         ink: "#0B0D12",
         "ink-soft": "#454A52",
         "ink-faint": "#8A8F98",

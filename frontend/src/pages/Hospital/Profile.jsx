@@ -191,7 +191,7 @@ export default function Profile() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0B0D12] px-6 py-10 lg:px-10">
+      <div className="min-h-screen bg-app px-6 py-10 lg:px-10">
         <div className="mx-auto max-w-7xl animate-pulse">
           <div className="h-3 w-28 rounded bg-white/[0.06]" />
 
@@ -209,7 +209,7 @@ export default function Profile() {
 
   if (error && !hospital) {
     return (
-      <div className="min-h-screen bg-[#0B0D12] px-6 py-10 lg:px-10">
+      <div className="min-h-screen bg-app px-6 py-10 lg:px-10">
         <div className="mx-auto max-w-3xl">
           <div className="rounded-2xl border border-red-400/10 bg-red-400/[0.04] p-8">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-400/[0.08] text-red-400">
@@ -227,7 +227,7 @@ export default function Profile() {
             <button
               type="button"
               onClick={() => fetchHospital()}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FF5A36] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#ff6847]"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FF5A36] px-4 py-2.5 text-sm font-medium text-[#fff] transition hover:bg-[#ff6847]"
             >
               <RefreshCw size={15} />
               Try again
@@ -239,7 +239,7 @@ export default function Profile() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0D12] px-6 py-8 lg:px-10 lg:py-10">
+    <div className="min-h-screen bg-app px-6 py-8 lg:px-10 lg:py-10">
       <div className="mx-auto max-w-7xl">
 
         <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -310,7 +310,7 @@ export default function Profile() {
 
         <div className="mt-8 grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
 
-          <section className="rounded-2xl border border-white/[0.08] bg-[#11151D]">
+          <section className="rounded-2xl border border-white/[0.08] bg-card">
 
             <div className="border-b border-white/[0.07] px-6 py-5">
               <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/25">
@@ -383,7 +383,7 @@ export default function Profile() {
 
           <div className="space-y-6">
 
-            <section className="rounded-2xl border border-white/[0.08] bg-[#11151D]">
+            <section className="rounded-2xl border border-white/[0.08] bg-card">
 
               <div className="border-b border-white/[0.07] px-6 py-5">
                 <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/25">
@@ -425,7 +425,7 @@ export default function Profile() {
 
                 </div>
 
-                <div className="mt-6 overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0D1117]">
+                <div className="mt-6 overflow-hidden rounded-2xl border border-white/[0.07] bg-side">
 
                   <div className="relative h-52">
 
@@ -433,7 +433,7 @@ export default function Profile() {
                       className="absolute inset-0 opacity-30"
                       style={{
                         backgroundImage:
-                          "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
+                          "linear-gradient(rgb(var(--fg) / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--fg) / 0.05) 1px, transparent 1px)",
                         backgroundSize: "28px 28px",
                       }}
                     />
@@ -454,7 +454,7 @@ export default function Profile() {
 
                     </div>
 
-                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/[0.07] bg-[#0B0D12]/80 px-3.5 py-2.5 backdrop-blur-md">
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/[0.07] bg-app/80 px-3.5 py-2.5 backdrop-blur-md">
 
                       <div className="flex items-center gap-2">
 
@@ -490,7 +490,7 @@ export default function Profile() {
               </div>
             </section>
 
-            <section className="rounded-2xl border border-white/[0.08] bg-[#11151D] p-6">
+            <section className="rounded-2xl border border-white/[0.08] bg-card p-6">
 
               <div className="flex items-center gap-3">
 
@@ -539,9 +539,9 @@ export default function Profile() {
           </div>
         </div>
 
-        <div className="sticky bottom-5 z-20 mt-8">
+        <div className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-5 z-20 mt-8">
 
-          <div className="flex flex-col gap-4 rounded-2xl border border-white/[0.09] bg-[#0F131A]/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 rounded-2xl border border-white/[0.09] bg-card/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
 
             <div>
               <p className="text-sm font-medium text-white/70">
@@ -558,7 +558,7 @@ export default function Profile() {
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="flex items-center justify-center gap-2 rounded-xl bg-[#FF5A36] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_25px_rgba(255,90,54,0.15)] transition hover:bg-[#ff6847] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex items-center justify-center gap-2 rounded-xl bg-[#FF5A36] px-5 py-3 text-sm font-semibold text-[#fff] shadow-[0_8px_25px_rgba(255,90,54,0.15)] transition hover:bg-[#ff6847] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? (
                 <>
@@ -623,7 +623,7 @@ function ProfileInput({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-xl border border-white/[0.08] bg-[#0D1117] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/15 hover:border-white/[0.12] focus:border-[#FF5A36]/30 focus:bg-[#10151D] focus:ring-4 focus:ring-[#FF5A36]/[0.05]"
+        className="w-full rounded-xl border border-white/[0.08] bg-side px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/15 hover:border-white/[0.12] focus:border-[#FF5A36]/30 focus:bg-card focus:ring-4 focus:ring-[#FF5A36]/[0.05]"
       />
 
     </label>
@@ -650,7 +650,7 @@ function ProfileTextarea({
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         rows={4}
-        className="w-full resize-none rounded-xl border border-white/[0.08] bg-[#0D1117] px-4 py-3 text-sm leading-6 text-white outline-none transition placeholder:text-white/15 hover:border-white/[0.12] focus:border-[#FF5A36]/30 focus:bg-[#10151D] focus:ring-4 focus:ring-[#FF5A36]/[0.05]"
+        className="w-full resize-none rounded-xl border border-white/[0.08] bg-side px-4 py-3 text-sm leading-6 text-white outline-none transition placeholder:text-white/15 hover:border-white/[0.12] focus:border-[#FF5A36]/30 focus:bg-card focus:ring-4 focus:ring-[#FF5A36]/[0.05]"
       />
 
     </label>

@@ -105,7 +105,7 @@ export default function Analytics() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0B0D12] px-6 py-8 lg:px-10 lg:py-10">
+      <div className="min-h-screen bg-app px-6 py-8 lg:px-10 lg:py-10">
         <div className="mx-auto max-w-7xl animate-pulse">
           <div className="h-3 w-32 rounded bg-white/[0.06]" />
           <div className="mt-4 h-10 w-80 rounded bg-white/[0.06]" />
@@ -131,7 +131,7 @@ export default function Analytics() {
 
   if (error && !hospital) {
     return (
-      <div className="min-h-screen bg-[#0B0D12] px-6 py-10 lg:px-10">
+      <div className="min-h-screen bg-app px-6 py-10 lg:px-10">
         <div className="mx-auto max-w-3xl">
           <div className="rounded-2xl border border-red-400/10 bg-red-400/[0.04] p-8">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-400/[0.08] text-red-400">
@@ -149,7 +149,7 @@ export default function Analytics() {
             <button
               type="button"
               onClick={() => fetchHospital()}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FF5A36] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#ff6847]"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FF5A36] px-4 py-2.5 text-sm font-medium text-[#fff] transition hover:bg-[#ff6847]"
             >
               <RefreshCw size={15} />
               Try again
@@ -161,7 +161,7 @@ export default function Analytics() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0D12] px-6 py-8 lg:px-10 lg:py-10">
+    <div className="min-h-screen bg-app px-6 py-8 lg:px-10 lg:py-10">
       <div className="mx-auto max-w-7xl">
         <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
@@ -201,7 +201,7 @@ export default function Analytics() {
           </button>
         </header>
 
-        <section className="mt-8 flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#11151D] p-5 md:flex-row md:items-center md:justify-between">
+        <section className="mt-8 flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-card p-5 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FF5A36]/[0.08] text-[#FF5A36]">
               <Activity size={20} />
@@ -274,7 +274,7 @@ export default function Analytics() {
         </section>
 
         <section className="mt-6 grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
-          <div className="rounded-2xl border border-white/[0.08] bg-[#11151D] p-6">
+          <div className="rounded-2xl border border-white/[0.08] bg-card p-6">
             <div>
               <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#FF5A36]/70">
                 Capacity Overview
@@ -321,7 +321,7 @@ export default function Analytics() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/[0.08] bg-[#11151D] p-6">
+          <div className="rounded-2xl border border-white/[0.08] bg-card p-6">
             <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#FF5A36]/70">
               Routing Readiness
             </p>
@@ -423,7 +423,7 @@ function MetricCard({
   };
 
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#11151D] p-5 transition-colors hover:border-white/[0.12]">
+    <div className="rounded-2xl border border-white/[0.08] bg-card p-5 transition-colors hover:border-white/[0.12]">
       <div
         className={`flex h-10 w-10 items-center justify-center rounded-xl ${accents[accent]}`}
       >
@@ -524,7 +524,7 @@ function InfoPanel({
   emptyMessage,
 }) {
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#11151D] p-6">
+    <div className="rounded-2xl border border-white/[0.08] bg-card p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#FF5A36]/70">

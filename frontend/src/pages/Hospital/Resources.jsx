@@ -198,7 +198,7 @@ export default function Resources() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0B0D12] px-6 py-10 lg:px-10">
+      <div className="min-h-screen bg-app px-6 py-10 lg:px-10">
         <div className="mx-auto max-w-7xl animate-pulse">
           <div className="h-3 w-28 rounded bg-white/[0.06]" />
           <div className="mt-4 h-10 w-80 rounded bg-white/[0.06]" />
@@ -215,7 +215,7 @@ export default function Resources() {
 
   if (error && !hospital) {
     return (
-      <div className="min-h-screen bg-[#0B0D12] px-6 py-10 lg:px-10">
+      <div className="min-h-screen bg-app px-6 py-10 lg:px-10">
         <div className="mx-auto max-w-3xl">
           <div className="rounded-2xl border border-red-400/10 bg-red-400/[0.04] p-8">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-400/[0.08] text-red-400">
@@ -233,7 +233,7 @@ export default function Resources() {
             <button
               type="button"
               onClick={() => fetchHospital()}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FF5A36] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#ff6847]"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FF5A36] px-4 py-2.5 text-sm font-medium text-[#fff] transition hover:bg-[#ff6847]"
             >
               <RefreshCw size={15} />
               Try again
@@ -245,7 +245,7 @@ export default function Resources() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0D12] px-6 py-8 lg:px-10 lg:py-10">
+    <div className="min-h-screen bg-app px-6 py-8 lg:px-10 lg:py-10">
       <div className="mx-auto max-w-7xl">
 
         <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -314,7 +314,7 @@ export default function Resources() {
           </div>
         )}
 
-        <section className="mt-8 rounded-2xl border border-white/[0.08] bg-[#11151D] p-6">
+        <section className="mt-8 rounded-2xl border border-white/[0.08] bg-card p-6">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-4">
               <div
@@ -415,7 +415,7 @@ export default function Resources() {
             description="Select the specialists currently available at your hospital."
           />
 
-          <div className="mt-4 rounded-2xl border border-white/[0.08] bg-[#11151D] p-6">
+          <div className="mt-4 rounded-2xl border border-white/[0.08] bg-card p-6">
             <div className="flex flex-wrap gap-2.5">
               {SPECIALIST_OPTIONS.map((specialist) => {
                 const selected = specialists.includes(specialist);
@@ -435,7 +435,7 @@ export default function Resources() {
                     <span
                       className={`flex h-4 w-4 items-center justify-center rounded-full border ${
                         selected
-                          ? "border-[#FF5A36] bg-[#FF5A36] text-white"
+                          ? "border-[#FF5A36] bg-[#FF5A36] text-[#fff]"
                           : "border-white/15"
                       }`}
                     >
@@ -466,7 +466,7 @@ export default function Resources() {
             description="Select the emergency resources and facilities currently available."
           />
 
-          <div className="mt-4 rounded-2xl border border-white/[0.08] bg-[#11151D] p-6">
+          <div className="mt-4 rounded-2xl border border-white/[0.08] bg-card p-6">
             <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
               {RESOURCE_OPTIONS.map((resource) => {
                 const selected = resources.includes(resource);
@@ -525,8 +525,8 @@ export default function Resources() {
           </div>
         </section>
 
-        <div className="sticky bottom-5 z-20 mt-10">
-          <div className="flex flex-col gap-4 rounded-2xl border border-white/[0.09] bg-[#0F131A]/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
+        <div className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-5 z-20 mt-10">
+          <div className="flex flex-col gap-4 rounded-2xl border border-white/[0.09] bg-card/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-medium text-white/70">
                 Keep hospital capacity up to date
@@ -542,7 +542,7 @@ export default function Resources() {
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="flex items-center justify-center gap-2 rounded-xl bg-[#FF5A36] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_25px_rgba(255,90,54,0.15)] transition hover:bg-[#ff6847] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex items-center justify-center gap-2 rounded-xl bg-[#FF5A36] px-5 py-3 text-sm font-semibold text-[#fff] shadow-[0_8px_25px_rgba(255,90,54,0.15)] transition hover:bg-[#ff6847] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? (
                 <>
@@ -610,7 +610,7 @@ function NumberResourceCard({
   };
 
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#11151D] p-6 transition-colors hover:border-white/[0.12]">
+    <div className="rounded-2xl border border-white/[0.08] bg-card p-6 transition-colors hover:border-white/[0.12]">
       <div className="flex items-start justify-between">
         <div
           className={`flex h-10 w-10 items-center justify-center rounded-xl ${accents[accent].icon}`}
@@ -630,7 +630,7 @@ function NumberResourceCard({
             min="0"
             value={value}
             onChange={(event) => onChange(event.target.value)}
-            className={`w-full rounded-xl border border-white/[0.08] bg-[#0C1016] px-4 py-3 font-display text-2xl font-semibold text-white outline-none transition placeholder:text-white/20 focus:ring-4 ${accents[accent].focus}`}
+            className={`w-full rounded-xl border border-white/[0.08] bg-side px-4 py-3 font-display text-2xl font-semibold text-white outline-none transition placeholder:text-white/20 focus:ring-4 ${accents[accent].focus}`}
           />
 
           <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-white/20">

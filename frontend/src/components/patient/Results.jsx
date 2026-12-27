@@ -109,7 +109,7 @@ function Panel({ children, className = "" }) {
   return (
     <motion.section
       {...fadeUp}
-      className={`rounded-2xl border border-white/[0.08] bg-[#11151D] p-6 sm:p-8 shadow-[0_12px_40px_-24px_rgba(0,0,0,0.65)] ${className}`}
+      className={`rounded-2xl border border-white/[0.08] bg-card p-6 sm:p-8 shadow-[0_12px_40px_-24px_rgba(0,0,0,0.65)] ${className}`}
     >
       {children}
     </motion.section>
@@ -128,8 +128,8 @@ export default function Results() {
 
   if (!prediction) {
     return (
-      <div className="min-h-screen bg-[#0B0D12] flex items-center justify-center px-6 text-white">
-        <div className="rounded-2xl border border-white/[0.08] bg-[#11151D] px-8 py-7 text-center">
+      <div className="min-h-screen bg-app flex items-center justify-center px-6 text-white">
+        <div className="rounded-2xl border border-white/[0.08] bg-card px-8 py-7 text-center">
           <p className="text-sm text-white/50">
             No prediction available.
           </p>
@@ -137,7 +137,7 @@ export default function Results() {
           <button
             type="button"
             onClick={() => navigate("/patient/assessment")}
-            className="mt-5 rounded-full bg-[#FF5A36] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#FF6B4A]"
+            className="mt-5 rounded-full bg-[#FF5A36] px-5 py-2.5 text-sm font-medium text-[#fff] transition hover:bg-[#FF6B4A]"
           >
             Start Assessment
           </button>
@@ -162,13 +162,13 @@ export default function Results() {
     "Recommended Hospital";
 
   return (
-    <div className="min-h-screen bg-[#0B0D12] pb-28 text-white">
+    <div className="min-h-screen bg-app pb-28 text-white">
 
       {/* ========================================================== */}
       {/* HEADER                                                      */}
       {/* ========================================================== */}
 
-      <header className="border-b border-white/[0.08] bg-[#0D1016]">
+      <header className="border-b border-white/[0.08] bg-side">
 
         <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
 
@@ -191,7 +191,7 @@ export default function Results() {
                 cx="4"
                 cy="21"
                 r="2.5"
-                fill="#FFFFFF"
+                fill="currentColor" className="text-white"
               />
 
               <circle
@@ -203,7 +203,7 @@ export default function Results() {
 
               <path
                 d="M5.5 19.5C11 12 13 12 20 6.5"
-                stroke="#FFFFFF"
+                stroke="currentColor" className="text-white"
                 strokeWidth="1.6"
                 strokeLinecap="round"
                 strokeDasharray="1 4.2"
@@ -323,7 +323,7 @@ export default function Results() {
             y: -3,
           }}
 
-          className="relative rounded-3xl border border-[#FF5A36]/25 bg-[#11151D] overflow-hidden mb-6 shadow-[0_20px_60px_-24px_rgba(0,0,0,0.75)]"
+          className="relative rounded-3xl border border-[#FF5A36]/25 bg-card overflow-hidden mb-6 shadow-[0_20px_60px_-24px_rgba(0,0,0,0.75)]"
         >
 
           <svg
@@ -459,7 +459,7 @@ export default function Results() {
               onClick={() =>
                 navigate("/patient/hospital")
               }
-              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#FF5A36] px-8 py-4 text-[15px] font-medium text-white transition-all duration-300 hover:bg-[#FF6B4A] active:scale-[0.98] shadow-[0_8px_24px_-8px_rgba(255,90,54,0.55)]"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#FF5A36] px-8 py-4 text-[15px] font-medium text-[#fff] transition-all duration-300 hover:bg-[#FF6B4A] active:scale-[0.98] shadow-[0_8px_24px_-8px_rgba(255,90,54,0.55)]"
             >
 
               View Hospital Details
@@ -757,7 +757,7 @@ export default function Results() {
             onClick={() =>
               navigate("/patient/hospital")
             }
-            className="group flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#FF5A36] px-8 py-4 text-[15px] font-medium text-white transition-all duration-300 hover:bg-[#FF6B4A] active:scale-[0.98] shadow-[0_8px_24px_-8px_rgba(255,90,54,0.55)]"
+            className="group flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#FF5A36] px-8 py-4 text-[15px] font-medium text-[#fff] transition-all duration-300 hover:bg-[#FF6B4A] active:scale-[0.98] shadow-[0_8px_24px_-8px_rgba(255,90,54,0.55)]"
           >
 
             View Hospital Details

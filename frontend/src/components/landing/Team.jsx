@@ -49,7 +49,7 @@ export default function Team() {
   return (
     <section
       id="team"
-      className="relative overflow-hidden bg-[#0B0D12] py-20 lg:py-24"
+      className="relative overflow-hidden bg-app py-20 lg:py-24"
     >
       {/* Background glow */}
       <div className="pointer-events-none absolute inset-0">
@@ -93,11 +93,11 @@ export default function Team() {
                 group relative overflow-hidden
                 rounded-2xl
                 border border-white/10
-                bg-[#141821]
+                bg-card
                 p-7 lg:p-8
                 transition-all duration-300
                 hover:border-white/20
-                hover:bg-[#171C25]
+                hover:bg-card
                 hover:shadow-[0_24px_70px_rgba(0,0,0,0.3)]
               "
             >

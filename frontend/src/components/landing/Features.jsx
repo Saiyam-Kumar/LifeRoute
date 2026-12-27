@@ -46,7 +46,7 @@ export default function Features() {
   return (
     <section
       id="features"
-      className="relative bg-[#141A24] py-24 lg:py-32"
+      className="relative bg-side py-24 lg:py-32"
     >
       <div className="absolute inset-0 grid-texture opacity-30" />
 
@@ -71,7 +71,7 @@ export default function Features() {
               whileHover={{
                 y: -6,
               }}
-              className="group rounded-2xl border border-white/10 bg-[#1C2330] p-7 transition-all duration-300 hover:bg-[#252D3A] hover:border-route/30"
+              className="group rounded-2xl border border-white/10 bg-card p-7 transition-all duration-300 hover:bg-raised hover:border-route/30"
             >
               <div className="flex items-center justify-center h-12 w-12 rounded-xl bg-white/5 mb-6 group-hover:bg-route/10 transition">
                 <f.Icon

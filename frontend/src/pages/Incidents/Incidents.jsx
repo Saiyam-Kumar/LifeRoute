@@ -34,13 +34,13 @@ export default function Incidents() {
 
     return (
 
-        <div className="min-h-screen p-10 bg-gray-100">
+        <div className="min-h-screen p-10 bg-app text-white">
 
     <h1 className="text-3xl font-bold mb-6">
         Incident Records
     </h1>
 
-    <div className="flex gap-3 mb-6">
+    <div className="flex-wrap flex gap-3 mb-6">
 
         {["All", "Hospital", "Authority", "Patient"].map((item) => (
 
@@ -49,8 +49,8 @@ export default function Incidents() {
                 onClick={() => setRole(item)}
                 className={`px-4 py-2 rounded-lg ${
                     role === item
-                        ? "bg-blue-600 text-white"
-                        : "bg-white border"
+                        ? "bg-blue-600 text-[#fff]"
+                        : "bg-card border"
                 }`}
             >
                 {item}
@@ -70,7 +70,7 @@ export default function Incidents() {
 
             <div
                 key={incident.id}
-                className="bg-white rounded-xl shadow p-5"
+                className="bg-card rounded-xl shadow p-5"
             >
 
                 <h2 className="font-bold text-lg">

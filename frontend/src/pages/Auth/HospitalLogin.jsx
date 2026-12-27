@@ -41,7 +41,7 @@ function HospitalLogin() {
     };
 
     return (
-        <div className="min-h-screen bg-[#0b0d12] text-white flex items-center justify-center px-6">
+        <div className="min-h-screen bg-app text-white flex items-center justify-center px-6">
             <div className="w-full max-w-md">
 
                 <div className="mb-8">
@@ -53,7 +53,7 @@ function HospitalLogin() {
                     </Link>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-[#15171d] p-8 shadow-xl">
+                <div className="rounded-2xl border border-white/10 bg-card p-8 shadow-xl">
 
                     <div className="mb-8">
                         <p className="text-sm text-orange-400 font-medium mb-2">
@@ -83,7 +83,7 @@ function HospitalLogin() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="hospital@example.com"
                                 required
-                                className="w-full rounded-xl border border-white/10 bg-[#1e2026] px-4 py-3 outline-none focus:border-orange-500"
+                                className="w-full rounded-xl border border-white/10 bg-raised px-4 py-3 outline-none focus:border-orange-500"
                             />
                         </div>
 
@@ -98,7 +98,7 @@ function HospitalLogin() {
                                 onChange={(e) => setPassword(e.target.value)}
                                 placeholder="Enter password"
                                 required
-                                className="w-full rounded-xl border border-white/10 bg-[#1e2026] px-4 py-3 outline-none focus:border-orange-500"
+                                className="w-full rounded-xl border border-white/10 bg-raised px-4 py-3 outline-none focus:border-orange-500"
                             />
                         </div>
 
@@ -111,7 +111,7 @@ function HospitalLogin() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full rounded-xl bg-orange-500 py-3 font-semibold hover:bg-orange-600 disabled:opacity-50"
+                            className="w-full rounded-xl bg-orange-500 text-[#fff] py-3 font-semibold hover:bg-orange-600 disabled:opacity-50"
                         >
                             {loading ? "Signing In..." : "Sign In"}
                         </button>

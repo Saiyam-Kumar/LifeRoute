@@ -76,7 +76,7 @@ function Panel({ children, className = "" }) {
     return (
         <motion.section
             {...fadeUp}
-            className={`rounded-2xl border border-white/[0.08] bg-[#11151D] p-6 sm:p-8 ${className}`}
+            className={`rounded-2xl border border-white/[0.08] bg-card p-6 sm:p-8 ${className}`}
         >
             {children}
         </motion.section>
@@ -97,7 +97,7 @@ export default function HospitalDetails() {
 
     if (!prediction) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-[#0B0D12]">
+            <div className="min-h-screen flex items-center justify-center bg-app">
                 <p className="text-white/50">
                     No hospital recommendation available.
                 </p>
@@ -215,14 +215,14 @@ export default function HospitalDetails() {
 
 
     return (
-        <div className="min-h-screen bg-[#0B0D12] pb-28">
+        <div className="min-h-screen bg-app pb-28">
 
 
             {/* ====================================================== */}
             {/* HEADER                                                  */}
             {/* ====================================================== */}
 
-            <header className="border-b border-white/[0.08] bg-[#0D1016]">
+            <header className="border-b border-white/[0.08] bg-side">
 
                 <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-5 flex items-center gap-4">
 
@@ -258,7 +258,7 @@ export default function HospitalDetails() {
                                 cx="4"
                                 cy="21"
                                 r="2.5"
-                                fill="#FFFFFF"
+                                fill="currentColor" className="text-white"
                             />
 
                             <circle
@@ -270,7 +270,7 @@ export default function HospitalDetails() {
 
                             <path
                                 d="M5.5 19.5C11 12 13 12 20 6.5"
-                                stroke="#FFFFFF"
+                                stroke="currentColor" className="text-white"
                                 strokeWidth="1.6"
                                 strokeLinecap="round"
                                 strokeDasharray="1 4.2"
@@ -322,7 +322,7 @@ export default function HospitalDetails() {
                         ease: [0.22, 1, 0.36, 1],
                     }}
 
-                    className="relative rounded-3xl border border-[#FF5A36]/25 bg-[#11151D] overflow-hidden mb-6 shadow-[0_20px_60px_-24px_rgba(0,0,0,0.65)]"
+                    className="relative rounded-3xl border border-[#FF5A36]/25 bg-card overflow-hidden mb-6 shadow-[0_20px_60px_-24px_rgba(0,0,0,0.65)]"
                 >
 
                     <svg
@@ -776,7 +776,7 @@ export default function HospitalDetails() {
                     <button
                         type="button"
                         onClick={startNavigation}
-                        className="group flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#FF5A36] px-8 py-4 text-[15px] font-medium text-white transition-all duration-300 hover:bg-[#ff6b4a] active:scale-[0.98] shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset,0_8px_24px_-8px_rgba(255,90,54,0.55)]"
+                        className="group flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#FF5A36] px-8 py-4 text-[15px] font-medium text-[#fff] transition-all duration-300 hover:bg-[#ff6b4a] active:scale-[0.98] shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset,0_8px_24px_-8px_rgba(255,90,54,0.55)]"
                     >
 
                         <Navigation

@@ -35,7 +35,7 @@ export default function IncidentChecklist() {
   const progress = Math.round((completed / total) * 100);
 
   return (
-    <div className="mt-10 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div className="mt-10 rounded-2xl border border-white/10 bg-card p-6 shadow-sm">
 
       <h2 className="text-xl font-semibold mb-5">
         Incident Response Checklist
@@ -76,7 +76,7 @@ export default function IncidentChecklist() {
 
         </div>
 
-        <div className="w-full bg-gray-200 rounded-full h-3">
+        <div className="w-full bg-white/10 rounded-full h-3">
 
           <div
             className="bg-green-600 h-3 rounded-full"
