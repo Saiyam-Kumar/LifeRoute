@@ -9,7 +9,8 @@ import { useAuth } from "../../context/AuthContext";
 const HAS_NAVBAR = ["/", "/features", "/how-it-works", "/team", "/about", "/contact", "/privacy", "/terms", "/data-use"];
 
 const tab = "flex h-16 flex-col items-center justify-center gap-1 text-[11px]";
-const link = ({ isActive }) => `${tab} ${isActive ? "text-route" : "text-white/60"}`;
+const tone = (active) => `${tab} ${active ? "text-route" : "text-white/60"}`;
+const link = ({ isActive }) => tone(isActive);
 
 /**
  * Phone: bottom tab bar. Desktop: floating theme button.
@@ -49,7 +50,10 @@ export default function AppControls() {
               Home
             </NavLink>
 
-            <NavLink to="/patient/assessment" className={link}>
+            <NavLink
+              to="/patient/assessment"
+              className={() => tone(pathname.startsWith("/patient/"))}
+            >
               <Activity size={20} />
               Assess
             </NavLink>
@@ -59,7 +63,10 @@ export default function AppControls() {
               Call 112
             </a>
 
-            <NavLink to="/hospital/login" className={link}>
+            <NavLink
+              to="/hospital/login"
+              className={() => tone(pathname.startsWith("/hospital/"))}
+            >
               <Building2 size={20} />
               Hospital
             </NavLink>
