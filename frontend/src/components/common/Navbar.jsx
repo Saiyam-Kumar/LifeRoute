@@ -4,9 +4,9 @@ import Button from "./Button";
 import ThemeToggle from "./ThemeToggle";
 
 const LINKS = [
-  { label: "Features", href: "#features" },
-  { label: "About", href: "#how-it-works" },
-  { label: "Team", href: "#team" },
+  { label: "Features", to: "/features" },
+  { label: "About", to: "/about" },
+  { label: "Team", to: "/team" },
 ];
 
 function Logo() {
@@ -70,13 +70,13 @@ export default function Navbar() {
         {/* Desktop navigation */}
         <div className="hidden md:flex items-center gap-8">
           {LINKS.map((link) => (
-            <a
+            <Link
               key={link.label}
-              href={link.href}
+              to={link.to}
               className="text-[14px] font-medium text-white/70 hover:text-white transition-colors"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
 
           {/* Hospital Portal */}

@@ -1,17 +1,31 @@
 import { TriangleAlert } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const COLUMNS = [
   {
     title: "Product",
-    links: ["Features", "How It Works", "Hospital Portal", "Emergency Assessment"],
+    links: [
+      ["Features", "/features"],
+      ["How It Works", "/how-it-works"],
+      ["Hospital Portal", "/hospital/login"],
+      ["Emergency Assessment", "/patient/assessment"],
+    ],
   },
   {
     title: "Company",
-    links: ["About", "Team", "Contact"],
+    links: [
+      ["About", "/about"],
+      ["Team", "/team"],
+      ["Contact", "/contact"],
+    ],
   },
   {
     title: "Legal",
-    links: ["Privacy", "Terms", "Data Use"],
+    links: [
+      ["Privacy", "/privacy"],
+      ["Terms", "/terms"],
+      ["Data Use", "/data-use"],
+    ],
   },
 ];
 
@@ -29,8 +43,8 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="hidden md:grid md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-12 pb-16">
-          <div className="flex flex-col gap-4">
+        <div className="grid grid-cols-3 md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-4 md:gap-12 pt-6 pb-6 md:pt-0 md:pb-16">
+          <div className="hidden md:flex flex-col gap-4">
             <div className="flex items-center gap-2.5">
               <svg width="22" height="22" viewBox="0 0 26 26" fill="none" aria-hidden="true">
                 <circle cx="4" cy="21" r="2.5" fill="currentColor" className="text-white" />
@@ -57,14 +71,14 @@ export default function Footer() {
               <span className="font-mono text-[11.5px] uppercase tracking-wide text-white/35">
                 {col.title}
               </span>
-              {col.links.map((link) => (
-                <a
-                  key={link}
-                  href="#top"
-                  className="text-[13.5px] text-white/55 hover:text-white transition-colors w-fit"
+              {col.links.map(([label, to]) => (
+                <Link
+                  key={to}
+                  to={to}
+                  className="text-[13.5px] text-white/55 hover:text-white transition-colors w-fit py-1 md:py-0"
                 >
-                  {link}
-                </a>
+                  {label}
+                </Link>
               ))}
             </div>
           ))}

@@ -1,6 +1,10 @@
+import { useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { Home, Activity, Phone, Building2 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+
+// pages that already have the theme toggle in their navbar
+const HAS_NAVBAR = ["/", "/features", "/how-it-works", "/team", "/about", "/contact", "/privacy", "/terms", "/data-use"];
 
 const tab = "flex h-16 flex-col items-center justify-center gap-1 text-[11px]";
 const link = ({ isActive }) => `${tab} ${isActive ? "text-route" : "text-white/60"}`;
@@ -12,12 +16,16 @@ const link = ({ isActive }) => `${tab} ${isActive ? "text-route" : "text-white/6
 export default function AppControls() {
   const { pathname } = useLocation();
 
+  // a new page should open at the top, not at the old scroll position
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
+
   if (/^\/hospital\/(dashboard|resources|analytics|profile)/.test(pathname)) return null;
 
   return (
     <>
-      {/* the home page has its toggle in the navbar */}
-      {pathname !== "/" && (
+      {!HAS_NAVBAR.includes(pathname) && (
         <ThemeToggle className="!fixed bottom-5 right-5 z-50 !hidden bg-card shadow-lg md:!flex" />
       )}
 
