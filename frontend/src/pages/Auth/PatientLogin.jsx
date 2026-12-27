@@ -12,6 +12,8 @@ import {
 
 import {
     login,
+    logout,
+    resetPassword,
     getPatientMe,
 } from "../../services/authService";
 
@@ -26,6 +28,32 @@ function PatientLogin() {
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const [notice, setNotice] = useState("");
+
+
+    const handleReset = async () => {
+        setError("");
+        setNotice("");
+
+        if (!email.trim()) {
+            setError("Enter your email above, then tap Forgot password.");
+            return;
+        }
+
+        try {
+            await resetPassword(email.trim());
+
+            // same message either way, so it does not reveal who has an account
+            setNotice("If an account exists for this email, a reset link has been sent. Check spam too.");
+        } catch (err) {
+            console.error("Password reset error:", err);
+            setError(
+                err.code === "auth/invalid-email"
+                    ? "Please enter a valid email address."
+                    : "Could not send the reset email. Please try again."
+            );
+        }
+    };
 
 
     const handleSubmit = async (e) => {
@@ -85,6 +113,8 @@ function PatientLogin() {
                 !patientProfile ||
                 !patientProfile.registered
             ) {
+                await logout();
+
                 setError(
                     "This account is not registered as a patient."
                 );
@@ -263,12 +293,13 @@ function PatientLogin() {
                                 </label>
 
 
-                                <Link
-                                    to="/patient/forgot-password"
+                                <button
+                                    type="button"
+                                    onClick={handleReset}
                                     className="text-sm text-orange-400 hover:text-orange-300"
                                 >
                                     Forgot password?
-                                </Link>
+                                </button>
 
                             </div>
 
@@ -327,6 +358,13 @@ function PatientLogin() {
                         {error && (
                             <div className="bg-red-500/10 border border-red-500/30 text-red-300 rounded-xl px-4 py-3 text-sm">
                                 {error}
+                            </div>
+                        )}
+
+
+                        {notice && (
+                            <div role="status" className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 rounded-xl px-4 py-3 text-sm">
+                                {notice}
                             </div>
                         )}
 

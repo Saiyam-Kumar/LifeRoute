@@ -1,3 +1,4 @@
+import { useAuth } from "../../context/AuthContext";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { register, getIdToken } from "../../services/authService";
@@ -7,6 +8,7 @@ const API_URL =
 
 function HospitalRegister() {
     const navigate = useNavigate();
+    const { refreshProfile } = useAuth();
 
     const [form, setForm] = useState({
         hospitalName: "",
@@ -102,6 +104,8 @@ function HospitalRegister() {
             // -----------------------------------------
             // 4. Hospital registration complete
             // -----------------------------------------
+
+            await refreshProfile();
 
             navigate("/hospital/dashboard");
 

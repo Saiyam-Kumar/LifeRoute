@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { Home, Activity, Phone, Building2 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import LogoutButton from "./LogoutButton";
+import { useAuth } from "../../context/AuthContext";
 
 // pages that already have the theme toggle in their navbar
 const HAS_NAVBAR = ["/", "/features", "/how-it-works", "/team", "/about", "/contact", "/privacy", "/terms", "/data-use"];
@@ -15,6 +17,7 @@ const link = ({ isActive }) => `${tab} ${isActive ? "text-route" : "text-white/6
  */
 export default function AppControls() {
   const { pathname } = useLocation();
+  const { user } = useAuth();
 
   // a new page should open at the top, not at the old scroll position
   useEffect(() => {
@@ -26,7 +29,10 @@ export default function AppControls() {
   return (
     <>
       {!HAS_NAVBAR.includes(pathname) && (
-        <ThemeToggle className="!fixed bottom-5 right-5 z-50 !hidden bg-card shadow-lg md:!flex" />
+        <div className="fixed bottom-5 right-5 z-50 hidden gap-2 md:flex">
+          <ThemeToggle className="bg-card shadow-lg" />
+          <LogoutButton className="h-11 gap-2 rounded-xl border border-white/10 bg-card px-3 text-sm shadow-lg" />
+        </div>
       )}
 
       {pathname !== "/patient/loading" && (
@@ -36,7 +42,7 @@ export default function AppControls() {
 
           <nav
             aria-label="Main"
-            className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-white/10 bg-app/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+            className={`fixed inset-x-0 bottom-0 z-50 grid ${user ? "grid-cols-6" : "grid-cols-5"} border-t border-white/10 bg-app/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden`}
           >
             <NavLink to="/" end className={link}>
               <Home size={20} />
@@ -59,6 +65,8 @@ export default function AppControls() {
             </NavLink>
 
             <ThemeToggle stacked />
+
+            <LogoutButton className={`${tab} hover:text-white`} />
           </nav>
         </>
       )}

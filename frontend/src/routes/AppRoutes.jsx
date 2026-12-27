@@ -155,15 +155,15 @@ function AppRoutes() {
 
                 <Route
                     path="/hospital"
-                    element={<HospitalLayout />}
+                    element={
+                        <ProtectedRoute role="hospital">
+                            <HospitalLayout />
+                        </ProtectedRoute>
+                    }
                 >
                     <Route
                         path="dashboard"
-                        element={
-                            <ProtectedRoute role="hospital">
-                                <HospitalDashboard />
-                            </ProtectedRoute>
-                        }
+                        element={<HospitalDashboard />}
                     />
 
                     <Route

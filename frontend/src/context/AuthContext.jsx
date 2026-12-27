@@ -1,7 +1,9 @@
 import {
     createContext,
+    useCallback,
     useContext,
     useEffect,
+    useRef,
     useState,
 } from "react";
 
@@ -21,77 +23,43 @@ export function AuthProvider({ children }) {
     const [loading, setLoading] = useState(true);
 
 
-    useEffect(() => {
-
-        const unsubscribe = onAuthStateChanged(
-            auth,
-            async (firebaseUser) => {
-
-                console.log(
-                    "Firebase auth state:",
-                    firebaseUser
-                        ? firebaseUser.email
-                        : "No user"
-                );
+    // only the newest profile request may update the screen
+    const latest = useRef(0);
 
 
-                setUser(firebaseUser);
+    const loadProfile = useCallback(async (firebaseUser) => {
+        const request = ++latest.current;
 
+        // drop the previous account's profile straight away
+        setUser(firebaseUser);
+        setProfile(null);
 
-                if (!firebaseUser) {
+        if (!firebaseUser) {
+            setLoading(false);
+            return;
+        }
 
-                    setProfile(null);
-                    setLoading(false);
+        setLoading(true);
 
-                    return;
-                }
-
-
-                try {
-
-                    /*
-                     * Wait until Firebase has a valid ID token.
-                     */
-                    await firebaseUser.getIdToken(true);
-
-
-                    /*
-                     * Ask our FastAPI backend who this
-                     * authenticated user belongs to.
-                     */
-                    const me = await getMe();
-
-
-                    console.log(
-                        "Backend profile loaded:",
-                        me
-                    );
-
-
-                    setProfile(me);
-
-                } catch (error) {
-
-                    console.error(
-                        "Failed to load authenticated profile:",
-                        error
-                    );
-
-
-                    setProfile(null);
-
-                } finally {
-
-                    setLoading(false);
-
-                }
-            }
-        );
-
-
-        return unsubscribe;
-
+        try {
+            const me = await getMe();
+            if (request === latest.current) setProfile(me);
+        } catch (error) {
+            console.error("Failed to load authenticated profile:", error);
+        } finally {
+            if (request === latest.current) setLoading(false);
+        }
     }, []);
+
+
+    useEffect(() => onAuthStateChanged(auth, loadProfile), [loadProfile]);
+
+
+    // used after registration, once the backend knows the account type
+    const refreshProfile = useCallback(
+        () => loadProfile(auth.currentUser),
+        [loadProfile]
+    );
 
 
     return (
@@ -100,6 +68,7 @@ export function AuthProvider({ children }) {
                 user,
                 profile,
                 loading,
+                refreshProfile,
             }}
         >
             {children}

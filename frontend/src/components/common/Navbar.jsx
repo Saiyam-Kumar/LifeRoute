@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import Button from "./Button";
 import ThemeToggle from "./ThemeToggle";
+import LogoutButton from "./LogoutButton";
 
 const LINKS = [
   { label: "Features", to: "/features" },
@@ -91,6 +92,8 @@ export default function Navbar() {
         {/* Emergency Assessment */}
         <div className="hidden md:flex items-center gap-3">
           <ThemeToggle />
+
+          <LogoutButton compact className="h-11 min-w-11 rounded-xl border border-white/10" />
 
           <Button
             variant="primary"

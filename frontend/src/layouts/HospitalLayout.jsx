@@ -4,9 +4,9 @@ import {
   BedDouble,
   BarChart3,
   Building2,
-  LogOut,
 } from "lucide-react";
 import ThemeToggle from "../components/common/ThemeToggle";
+import LogoutButton from "../components/common/LogoutButton";
 
 const NAV_ITEMS = [
   {
@@ -91,7 +91,10 @@ export default function HospitalLayout() {
 
         </div>
 
-        <ThemeToggle />
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <LogoutButton compact className="h-11 min-w-11 rounded-xl border border-white/10" />
+        </div>
 
       </header>
 
@@ -256,21 +259,7 @@ export default function HospitalLayout() {
             <ThemeToggle label className="mt-3 w-full" />
 
 
-            <button
-              type="button"
-              className="mt-3 flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-sm text-white/35 transition hover:bg-white/[0.035] hover:text-white/70"
-            >
-
-              <LogOut
-                size={17}
-                strokeWidth={1.7}
-              />
-
-              <span>
-                Sign out
-              </span>
-
-            </button>
+            <LogoutButton className="mt-3 w-full justify-start gap-3 rounded-xl px-3.5 py-3 text-sm hover:bg-white/[0.035]" />
 
           </div>
 

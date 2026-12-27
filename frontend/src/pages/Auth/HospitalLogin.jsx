@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { login } from "../../services/authService";
+import { login, logout, getMe } from "../../services/authService";
 
 function HospitalLogin() {
     const navigate = useNavigate();
@@ -18,6 +18,14 @@ function HospitalLogin() {
 
         try {
             await login(email, password);
+
+            const me = await getMe();
+
+            if (me?.role !== "hospital") {
+                await logout();
+                setError("This is not a hospital account. Use the patient sign in.");
+                return;
+            }
 
             // Hospital dashboard
             navigate("/hospital/dashboard");

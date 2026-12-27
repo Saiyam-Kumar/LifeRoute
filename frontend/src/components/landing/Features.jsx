@@ -28,7 +28,7 @@ const FEATURES = [
   {
     Icon: Timer,
     title: "Predictive ETA",
-    body: "Live traffic and travel time are included before recommending a hospital.",
+    body: "Distance and estimated travel time are included before recommending a hospital.",
   },
   {
     Icon: Route,
